@@ -7,6 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- First two cards are above the fold: start fetching them with the HTML. -->
+    <link rel="preload" as="image" href="./Images/1.webp">
+    <link rel="preload" as="image" href="./Images/2.webp">
     <style>
         * {
             margin: 0;
@@ -307,7 +310,9 @@
         .card-image img {
             width: 100%;
             height: auto;
+            aspect-ratio: 720 / 1560;
             display: block;
+            background: #030712;
             transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -1117,18 +1122,19 @@
         var JPEG_QUALITY = 0.82;
 
         /* Default content — used the very first time / after a reset.
-           Points at the ./Images/1.PNG … ./Images/10.PNG files in the repo. */
+           `img` = light 720px WebP thumbnail for the card grid.
+           `full` = 1080px WebP loaded only when the lightbox opens. */
         var DEFAULTS = [
-            { img: './Images/1.PNG',  title: 'Rotate Your Phone – Saree Portrait Reel',  desc: 'Vertical-to-landscape flip reel for @shreeyasatapathy. The "phone rotate kar lo" hook stops the scroll — 34.2K views, 3.1K likes.',                    link: 'https://www.instagram.com/reel/DGUwUU1TV8S/?igsh=MWJwNHM4MWVvczlyeA==' },
-            { img: './Images/2.PNG',  title: 'At Night in KIIT – Campus Protest Edit',   desc: 'Raw campus footage cut into a high-tension story beat. Went big across Instagram: 472K views, 41.5K likes, 2,873 shares.',                              link: 'https://www.instagram.com/reel/Cs3w0lbM7rU/?igsh=azZsbWpjbTFwYnEw' },
-            { img: './Images/3.PNG',  title: 'ATTENTION!! – Campus Vibe Walk',           desc: 'Motion-blur transitions and speed ramps on a walk-through shot, cut to Matargashti. 242K views with 897 comments.',                                       link: 'https://www.instagram.com/reel/DFuG7AzTzFC/?igsh=MW15Y2xwYWlhYm13cw==' },
-            { img: './Images/4.PNG',  title: 'Now Everything Is Fine – RGB Glitch Edit', desc: 'Chromatic-aberration glitch treatment with kinetic text and a clean emoji punchline. 144K views, 6.1K likes.',                                             link: 'https://www.instagram.com/reel/DGfJJblzf4c/?igsh=MTlkYmFicWFhYTM5Yg==' },
-            { img: './Images/5.PNG',  title: 'KIIT to Esplanade – Travel Cut',           desc: 'Bus-window POV road trip edit synced to Magic (Coke Studio). Relatable "classes suspended" hook — 24K views.',                                            link: 'https://www.instagram.com/reel/DAd3n-XSqqm/?igsh=MTJ0aDVpODl3bmRo' },
-            { img: './Images/6.PNG',  title: 'Who Made KIIT Famous – B&W Cinematic',     desc: 'Best performer of the set. Desaturated B&W grade with RGB split and beat-matched cuts: 722K views, 27.5K likes, 5,835 shares.',                             link: 'https://www.instagram.com/reel/Cpz-MhrjXiK/?igsh=MWk1dHphNmVyb2Vydw==' },
-            { img: './Images/7.PNG',  title: 'Award Ceremony EFX Video',                 desc: 'Client VFX edit for @asutoshjena_vlogs — award-moment highlight with effects work. Delivered and credited on the post.',                                    link: 'https://www.instagram.com/reel/DGcgsImz66Z/?igsh=MWNod3dvZTkzd2VyYw==' },
-            { img: './Images/8.PNG',  title: 'Outdoor Saree Shoot – Colour Grade',        desc: 'Warm outdoor portrait grade with soft skin tones and a rich pink pull. Collab post with @shreeyasatapathy — 43.4K views.',                                link: '' },
-            { img: './Images/9.PNG',  title: 'Hello Kitians – University Life Intro',    desc: 'Personal intro reel opening the KIIT series, with layered typography animation over a mirror shot.',                                                       link: 'https://www.instagram.com/reel/CnexOqmq_HL/?igsh=MWlseDU1MGt5bmlnZw==' },
-            { img: './Images/10.PNG', title: 'Kalinga × Birsa Munda Stadium',            desc: 'Hockey World Cup stadium showcase cut — wide establishing shots paired with crowd energy and clean title work.',                                          link: 'https://www.instagram.com/reel/DQRtGaQk7SZ/?igsh=bTVlNTRyOHdma2s2' }
+            { img: './Images/1.webp',  full: './Images/full/1.webp',  title: 'Rotate Your Phone – Saree Portrait Reel',  desc: 'Vertical-to-landscape flip reel for @shreeyasatapathy. The "phone rotate kar lo" hook stops the scroll — 34.2K views, 3.1K likes.',                    link: 'https://www.instagram.com/reel/DGUwUU1TV8S/?igsh=MWJwNHM4MWVvczlyeA==' },
+            { img: './Images/2.webp',  full: './Images/full/2.webp',  title: 'At Night in KIIT – Campus Protest Edit',   desc: 'Raw campus footage cut into a high-tension story beat. Went big across Instagram: 472K views, 41.5K likes, 2,873 shares.',                              link: 'https://www.instagram.com/reel/Cs3w0lbM7rU/?igsh=azZsbWpjbTFwYnEw' },
+            { img: './Images/3.webp',  full: './Images/full/3.webp',  title: 'ATTENTION!! – Campus Vibe Walk',           desc: 'Motion-blur transitions and speed ramps on a walk-through shot, cut to Matargashti. 242K views with 897 comments.',                                       link: 'https://www.instagram.com/reel/DFuG7AzTzFC/?igsh=MW15Y2xwYWlhYm13cw==' },
+            { img: './Images/4.webp',  full: './Images/full/4.webp',  title: 'Now Everything Is Fine – RGB Glitch Edit', desc: 'Chromatic-aberration glitch treatment with kinetic text and a clean emoji punchline. 144K views, 6.1K likes.',                                             link: 'https://www.instagram.com/reel/DGfJJblzf4c/?igsh=MTlkYmFicWFhYTM5Yg==' },
+            { img: './Images/5.webp',  full: './Images/full/5.webp',  title: 'KIIT to Esplanade – Travel Cut',           desc: 'Bus-window POV road trip edit synced to Magic (Coke Studio). Relatable "classes suspended" hook — 24K views.',                                            link: 'https://www.instagram.com/reel/DAd3n-XSqqm/?igsh=MTJ0aDVpODl3bmRo' },
+            { img: './Images/6.webp',  full: './Images/full/6.webp',  title: 'Who Made KIIT Famous – B&W Cinematic',     desc: 'Best performer of the set. Desaturated B&W grade with RGB split and beat-matched cuts: 722K views, 27.5K likes, 5,835 shares.',                             link: 'https://www.instagram.com/reel/Cpz-MhrjXiK/?igsh=MWk1dHphNmVyb2Vydw==' },
+            { img: './Images/7.webp',  full: './Images/full/7.webp',  title: 'Award Ceremony EFX Video',                 desc: 'Client VFX edit for @asutoshjena_vlogs — award-moment highlight with effects work. Delivered and credited on the post.',                                    link: 'https://www.instagram.com/reel/DGcgsImz66Z/?igsh=MWNod3dvZTkzd2VyYw==' },
+            { img: './Images/8.webp',  full: './Images/full/8.webp',  title: 'Outdoor Saree Shoot – Colour Grade',       desc: 'Warm outdoor portrait grade with soft skin tones and a rich pink pull. Collab post with @shreeyasatapathy — 43.4K views.',                                link: '' },
+            { img: './Images/9.webp',  full: './Images/full/9.webp',  title: 'Hello Kitians – University Life Intro',    desc: 'Personal intro reel opening the KIIT series, with layered typography animation over a mirror shot.',                                                       link: 'https://www.instagram.com/reel/CnexOqmq_HL/?igsh=MWlseDU1MGt5bmlnZw==' },
+            { img: './Images/10.webp', full: './Images/full/10.webp', title: 'Kalinga × Birsa Munda Stadium',            desc: 'Hockey World Cup stadium showcase cut — wide establishing shots paired with crowd energy and clean title work.',                                          link: 'https://www.instagram.com/reel/DQRtGaQk7SZ/?igsh=bTVlNTRyOHdma2s2' }
         ];
 
         /* state = the currently displayed items (array of 10). */
@@ -1159,6 +1165,7 @@
                 for (var i = 0; i < base.length; i++) {
                     if (arr[i]) {
                         if (typeof arr[i].img === 'string' && arr[i].img)  base[i].img = arr[i].img;
+                        if (typeof arr[i].full === 'string')               base[i].full = arr[i].full;
                         if (typeof arr[i].title === 'string')              base[i].title = arr[i].title;
                         if (typeof arr[i].desc === 'string')               base[i].desc = arr[i].desc;
                         if (typeof arr[i].link === 'string')               base[i].link = arr[i].link;
@@ -1229,11 +1236,15 @@
             var html = '';
             for (var i = 0; i < state.length; i++) {
                 var it = state[i];
+                // First two cards are above the fold — load them eagerly, lazy-load the rest.
+                var eager = i < 2;
                 html +=
                     '<div class="card" data-index="' + i + '">' +
                         '<div class="card-image">' +
                             '<button class="fullscreen-btn" title="View Fullscreen">⛶ Fullscreen</button>' +
-                            '<img src="' + esc(it.img) + '" alt="' + esc(it.title) + '" loading="lazy">' +
+                            '<img src="' + esc(it.img) + '" alt="' + esc(it.title) + '"' +
+                                ' width="720" height="1560" decoding="async"' +
+                                (eager ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"') + '>' +
                             '<div class="card-number">' + (i + 1) + '</div>' +
                         '</div>' +
                         '<div class="card-body">' +
@@ -1264,13 +1275,28 @@
         var currentIndex = 0;
         var modal, counter, headerTitle, mainImg, captionTitle, captionDesc, captionLink, waBody;
 
+        /* Which file the lightbox should show: the bigger `full` version if
+           one exists, otherwise fall back to the card thumbnail. */
+        function bigSrc(item) { return item.full || item.img; }
+
+        /* Warm the browser cache for the neighbouring slides so swiping /
+           arrow-keying feels instant. */
+        function prefetchNeighbours(index) {
+            var n = state.length;
+            [(index + 1) % n, (index - 1 + n) % n].forEach(function (i) {
+                if (!state[i]) return;
+                var pre = new Image();
+                pre.src = bigSrc(state[i]);
+            });
+        }
+
         function updateModalContent(index) {
             var item = state[index];
             if (!item) return;
             mainImg.style.opacity = '0';
             mainImg.style.transform = 'scale(0.92)';
             setTimeout(function () {
-                mainImg.src = item.img;
+                mainImg.src = bigSrc(item);
                 mainImg.alt = item.title;
                 counter.textContent = (index + 1) + ' of ' + state.length;
                 headerTitle.textContent = item.title;
@@ -1279,6 +1305,7 @@
                 captionLink.href = safeLink(item.link);
                 mainImg.style.opacity = '1';
                 mainImg.style.transform = 'scale(1)';
+                prefetchNeighbours(index);
             }, 130);
         }
         function openModal(index) {
@@ -1395,6 +1422,7 @@
                     if (!file) return;
                     fileToCompressedDataURL(file).then(function (dataUrl) {
                         state[i].img = dataUrl;
+                        state[i].full = '';   // drop the old hi-res so the lightbox uses the new upload
                         var thumb = list.querySelector('[data-thumb="' + i + '"]');
                         if (thumb) thumb.src = dataUrl;
                         toast('Image ' + (i + 1) + ' updated — remember to Save.');
